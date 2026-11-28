@@ -312,4 +312,5 @@ leakage) and prints the tables above.
 - Analytics never fabricate data: with no logged sessions it returns an empty,
   explicitly-labelled summary.
 #   S m a r t - W o r k o u t - R e c o m m e n d a t i o n - s y s t e m  
+ #   S m a r t - W o r k o u t - R e c o m m e n d a t i o n - s y s t e m  
  
