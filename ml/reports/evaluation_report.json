@@ -1,0 +1,214 @@
+{
+  "generated_at": "2026-10-11T12:16:06.673447+00:00",
+  "dataset": "D:\\smart\\smart-workout-recommender\\ml\\dataset\\smart_workout_raw_dataset.csv",
+  "model_version": "1.0.0",
+  "preference_model": {
+    "best_name": "RandomForestClassifier",
+    "comparison": {
+      "DummyClassifier": {
+        "accuracy": 0.6364629528757961,
+        "precision_macro": 0.31823147643789806,
+        "recall_macro": 0.5,
+        "f1_macro": 0.388902166772607,
+        "accuracy_std": 0.010193849001099263,
+        "f1_macro_std": 0.0038224538408606033
+      },
+      "DecisionTreeClassifier": {
+        "accuracy": 0.7572179483034076,
+        "precision_macro": 0.7385507903920345,
+        "recall_macro": 0.7322109933130339,
+        "f1_macro": 0.7341912405658164,
+        "accuracy_std": 0.007666819907005421,
+        "f1_macro_std": 0.010292416675954826
+      },
+      "RandomForestClassifier": {
+        "accuracy": 0.7706966280397263,
+        "precision_macro": 0.7528629291464166,
+        "recall_macro": 0.7457830326945347,
+        "f1_macro": 0.748773432980608,
+        "accuracy_std": 0.011870561043564003,
+        "f1_macro_std": 0.012258179261078573
+      },
+      "LogisticRegression": {
+        "accuracy": 0.6881884802342655,
+        "precision_macro": 0.678312298023383,
+        "recall_macro": 0.6909063233091233,
+        "f1_macro": 0.6777200973058086,
+        "accuracy_std": 0.017969484625174798,
+        "f1_macro_std": 0.015606840304163823
+      }
+    },
+    "holdout": {
+      "split": "GroupShuffleSplit(test_size=0.2) by user_id",
+      "n_train": 8784,
+      "n_test": 2197,
+      "accuracy": 0.7760582612653618,
+      "precision_macro": 0.7583582931203432,
+      "recall_macro": 0.7507437712522094,
+      "f1_macro": 0.754064925964015,
+      "confusion_matrix": [
+        [
+          524,
+          271
+        ],
+        [
+          221,
+          1181
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 0.7033557046979866,
+          "recall": 0.6591194968553459,
+          "f1-score": 0.6805194805194805,
+          "support": 795.0
+        },
+        "1": {
+          "precision": 0.8133608815426997,
+          "recall": 0.8423680456490727,
+          "f1-score": 0.8276103714085494,
+          "support": 1402.0
+        },
+        "accuracy": 0.7760582612653618,
+        "macro avg": {
+          "precision": 0.7583582931203432,
+          "recall": 0.7507437712522094,
+          "f1-score": 0.754064925964015,
+          "support": 2197.0
+        },
+        "weighted avg": {
+          "precision": 0.7735547297031244,
+          "recall": 0.7760582612653618,
+          "f1-score": 0.7743844914555181,
+          "support": 2197.0
+        }
+      }
+    },
+    "model_path": "D:\\smart\\smart-workout-recommender\\ml\\models\\preference_model.joblib",
+    "n_samples": 10981,
+    "positive_rate": 0.6364629815135233,
+    "feature_importance": [
+      {
+        "feature": "num__age",
+        "importance": 0.14273004880932072
+      },
+      {
+        "feature": "cat__fitness_goal_general_fitness",
+        "importance": 0.10294425728623535
+      },
+      {
+        "feature": "cat__fitness_goal_endurance",
+        "importance": 0.04820906250543373
+      },
+      {
+        "feature": "cat__fitness_goal_muscle_gain",
+        "importance": 0.041189837162995215
+      },
+      {
+        "feature": "cat__fitness_goal_mobility",
+        "importance": 0.03586297583535211
+      },
+      {
+        "feature": "cat__injury_constraint_none",
+        "importance": 0.03276946675219864
+      },
+      {
+        "feature": "cat__fitness_goal_fat_loss",
+        "importance": 0.03268067146929561
+      },
+      {
+        "feature": "cat__injury_constraint_knee_pain",
+        "importance": 0.030171689189606395
+      },
+      {
+        "feature": "cat__injury_constraint_back_pain",
+        "importance": 0.028096764031664
+      },
+      {
+        "feature": "cat__injury_constraint_shoulder_injury",
+        "importance": 0.026575385226943752
+      },
+      {
+        "feature": "cat__bodyPart_upper legs",
+        "importance": 0.02595796957561866
+      },
+      {
+        "feature": "cat__bodyPart_waist",
+        "importance": 0.025608220874600678
+      },
+      {
+        "feature": "cat__target_muscle_abs",
+        "importance": 0.023637048058427777
+      },
+      {
+        "feature": "cat__equipment_body weight",
+        "importance": 0.02300959717302819
+      },
+      {
+        "feature": "cat__target_muscle_glutes",
+        "importance": 0.02184571093411861
+      },
+      {
+        "feature": "cat__equipment_dumbbell",
+        "importance": 0.020246755335264873
+      },
+      {
+        "feature": "cat__equipment_cable",
+        "importance": 0.019119518431578695
+      },
+      {
+        "feature": "cat__bodyPart_upper arms",
+        "importance": 0.019027591645713788
+      },
+      {
+        "feature": "cat__experience_level_beginner",
+        "importance": 0.018194831172620225
+      },
+      {
+        "feature": "cat__target_muscle_upper back",
+        "importance": 0.01705337257730668
+      },
+      {
+        "feature": "cat__experience_level_intermediate",
+        "importance": 0.01671914293046886
+      },
+      {
+        "feature": "cat__bodyPart_back",
+        "importance": 0.016360191850662776
+      },
+      {
+        "feature": "cat__equipment_barbell",
+        "importance": 0.014772314415723456
+      },
+      {
+        "feature": "cat__equipment_leverage machine",
+        "importance": 0.013739744527411182
+      },
+      {
+        "feature": "cat__bodyPart_lower legs",
+        "importance": 0.012864833455812057
+      }
+    ]
+  },
+  "category_experiment": {
+    "n_samples": 10981,
+    "n_classes": 10,
+    "DummyClassifier": {
+      "accuracy": 0.21327874656034512,
+      "f1_macro": 0.035148208016588134
+    },
+    "DecisionTreeClassifier": {
+      "accuracy": 0.17475602183139288,
+      "f1_macro": 0.08953265780536569
+    },
+    "RandomForestClassifier": {
+      "accuracy": 0.17657701800683662,
+      "f1_macro": 0.08625484535110564
+    },
+    "LogisticRegression": {
+      "accuracy": 0.05809984305473683,
+      "f1_macro": 0.05591825524786738
+    },
+    "verdict": "Random Forest does not beat the majority baseline -> no learnable profile->category signal. This model is intentionally NOT deployed."
+  }
+}

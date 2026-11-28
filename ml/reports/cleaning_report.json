@@ -1,0 +1,18 @@
+{
+  "original_rows": 11165,
+  "original_columns": 17,
+  "dropped_icon_columns": [
+    "bodyPart_icon",
+    "equipment_icon",
+    "persona_icon",
+    "injury_icon"
+  ],
+  "duplicate_rows_removed": 164,
+  "duplicate_user_exercise_pairs_removed": 0,
+  "invalid_rating_rows_removed": 20,
+  "invalid_age_values_masked": 15,
+  "final_rows": 10981,
+  "missing_after_cleaning": {
+    "age": 344
+  }
+}

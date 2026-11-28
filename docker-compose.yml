@@ -1,0 +1,69 @@
+# SmartFit AI - full stack local deployment.
+#
+#   docker compose up --build
+#
+# Frontend: http://localhost:5173
+# Backend:  http://localhost:8000/docs
+#
+# The `trainer` one-shot service trains the model into a shared volume before
+# the backend starts, so no local Python setup is required.
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  trainer:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    # Generate the model artifacts into the shared volume.
+    working_dir: /app
+    command: ["python", "ml/src/train.py"]
+    volumes:
+      - model_artifacts:/app/ml/models
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    environment:
+      ENVIRONMENT: production
+      SECRET_KEY: change-me-in-production
+      MONGODB_URI: mongodb://mongo:27017
+      MONGODB_DB: smartfit
+      USE_MONGOMOCK: "false"
+      CORS_ORIGINS: http://localhost:5173
+    volumes:
+      - model_artifacts:/app/ml/models
+    ports:
+      - "8000:8000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+      trainer:
+        condition: service_completed_successfully
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        # Empty -> same-origin requests proxied by nginx to the backend service.
+        VITE_API_URL: ""
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:
+  model_artifacts:
